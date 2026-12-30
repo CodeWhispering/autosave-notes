@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3eee2" />
+    <meta name="description" content="Bloco de notas que salva sozinho, funciona sem conexão e não perde edições feitas em dois lugares." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Notas</title>
+  </head>
+  <body data-state="carregando" data-view="lista">
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+      <span id="key-msg"></span>
+    </form>
+    <div class="app">
+      <aside class="side" aria-label="Notas">
+        <header class="side__head">
+          <h1 class="brand">Notas</h1>
+          <button type="button" class="btn btn--accent" id="new-note">+ Nova</button>
+        </header>
+        <input type="search" id="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas" />
+        <ul class="notes" id="notes" aria-label="Lista de notas"></ul>
+        <footer class="side__foot">
+          <button type="button" class="link" id="open-trash">Lixeira <span id="trash-count"></span></button>
+          <span class="conn" id="conn" role="status" aria-live="polite"></span>
+        </footer>
+      </aside>
+
+      <main class="editor" id="editor-area" aria-label="Nota">
+        <header class="editor__bar">
+          <button type="button" class="icon back" id="back" aria-label="Voltar para a lista">←</button>
+          <span class="save" id="save-state" role="status" aria-live="polite"></span>
+          <span class="editor__acts">
+            <button type="button" class="btn btn--ghost btn--sm" id="open-history">Histórico</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="trash-note">Mover para a lixeira</button>
+          </span>
+        </header>
+        <div class="conflict" id="conflict" hidden role="alert"></div>
+        <div class="sheet" id="sheet">
+          <label class="sr-only" for="title">Título</label>
+          <input id="title" class="title" placeholder="Título" maxlength="200" autocomplete="off" />
+          <label class="sr-only" for="body">Texto da nota</label>
+          <textarea id="body" class="body" placeholder="Comece a escrever. Tudo é salvo sozinho."></textarea>
+          <p class="meta" id="meta"></p>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <p>Nenhuma nota aberta.</p>
+          <button type="button" class="btn btn--accent" id="new-note-2">Criar uma nota</button>
+        </div>
+      </main>
+
+      <aside class="panel" id="panel" hidden aria-labelledby="panel-title">
+        <header class="panel__head"><h2 id="panel-title"></h2><button type="button" class="icon" id="panel-close" aria-label="Fechar">×</button></header>
+        <div id="panel-body"></div>
+      </aside>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
