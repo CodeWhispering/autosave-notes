@@ -2,7 +2,7 @@
 
 # Bloco de notas com salvamento automático
 
-[![Testes](https://github.com/NullVulp/autosave-notes/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/autosave-notes/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/autosave-notes/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/autosave-notes/actions/workflows/testes.yml)
 
 Bloco de notas que **salva sozinho enquanto você digita**, **funciona sem conexão** e **não perde edições** feitas em duas abas ou dois aparelhos ao mesmo tempo. Quando a mesma nota muda em dois lugares, ele junta as edições sozinho (mesclagem de três vias). Só pergunta quando as duas mexem no mesmo trecho.
 
